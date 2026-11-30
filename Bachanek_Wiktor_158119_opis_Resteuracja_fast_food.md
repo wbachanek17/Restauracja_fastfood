@@ -1,6 +1,9 @@
-# Restauracja fast_food
+# Temat 5 – Restauracja „fast food”
 
-Link do repozytorium:  https://github.com/wbachanek17/Restauracja_fastfood
+- **Autor:** Wiktor Bachanek (nr albumu: 158119)
+- **Repozytorium GitHub (publiczne):** https://github.com/wbachanek17/Restauracja_fastfood
+
+## Opis zadania
 
 Do restauracji w losowych momentach czasu wchodzą klienci. Część z nich (ok. 2%) nie robi
 zamówienia (klienci, którzy nie zrobili zamówienia mogą - ale nie muszą - skorzystać z łazienki).
@@ -54,5 +57,22 @@ Na polecenie kierownika (sygnał 1) obsługa otwiera kolejną kasę.
 Na polecenie kierownika (sygnał 2) obsługa zamyka kasę, przy której stoi najmniej klientów, wszyscy
 klienci którzy już stali w kolejce muszą być obsłużeni.
 Na polecenie kierownika (sygnał 3) wszyscy klienci oraz obsługa natychmiast opuszczają restaurację.
+ 
 Napisz procedury Kierownik, Obsługa, Kucharz i Klient symulujące działanie restauracji. Raport z
 przebiegu symulacji (logi) zapisać w pliku (plikach) tekstowym.
+
+## Opis testów
+
+1. **Test limitów pojemności lokalu, pojemników i łazienek:**
+   - Weryfikacja, czy liczba klientów w restauracji nie przekracza `K`, a stany pojemników `P1`–`P9` nie przekraczają odpowiednich pojemności maksymalnych.
+   - Sprawdzenie limitów obłożenia łazienek (3, 4 oraz 1 osoba) oraz dopuszczalności korzystania z łazienki dla osób z ograniczeniami sprawności przez kobiety i opiekunów dzieci do lat 6.
+2. **Test zasad obsługi dzieci i osób z ograniczeniami sprawności:**
+   - Sprawdzenie, czy dziecko do lat 6 nie wchodzi bez opiekuna oraz czy jeden dorosły opiekuje się co najwyżej 3 dziećmi w tym wieku.
+   - Weryfikacja wejścia i obsługi bez kolejki dla osób z ograniczeniami sprawności (z zachowaniem limitu do 1% klientów).
+3. **Test braku pozycji w pojemniku i klientów bez zamówienia:**
+   - Symulacja sytuacji, gdy klient zamawia danie lub napój aktualnie niedostępny w pojemniku, oraz sprawdzenie reakcji na zmianę pozycji lub rezygnację z zamówienia.
+   - Weryfikacja zachowania ok. 2% klientów bez zamówienia: bezpłatnego wejścia do łazienki po zakupie lub konieczności opłaty `5,0 zł` w kasie.
+4. **Test dynamiki kas (4 kasy, minimum 2 czynne):**
+   - Sprawdzenie, czy liczba czynnych kas nie spada poniżej 2.
+   - Test otwarcia nowej kasy po przekroczeniu 7 osób w kolejce oraz zamknięcia kasy przy spełnieniu warunku `K_kolejki / (N - 1) < 7`.
+
